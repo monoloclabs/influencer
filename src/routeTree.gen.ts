@@ -22,7 +22,9 @@ import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as InstructionsRouteImport } from './routes/instructions'
 import { Route as MessagesRouteImport } from './routes/messages'
 import { Route as OfficeRouteImport } from './routes/office'
+import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as PlansRouteImport } from './routes/plans'
+import { Route as PreAuthRouteImport } from './routes/pre-auth'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as SubscriptionRouteImport } from './routes/subscription'
 import { Route as TasksRouteImport } from './routes/tasks'
@@ -127,9 +129,19 @@ const OfficeRoute = OfficeRouteImport.update({
   path: '/office',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OnboardingRoute = OnboardingRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PlansRoute = PlansRouteImport.update({
   id: '/plans',
   path: '/plans',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PreAuthRoute = PreAuthRouteImport.update({
+  id: '/pre-auth',
+  path: '/pre-auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PricingRoute = PricingRouteImport.update({
@@ -337,7 +349,9 @@ export interface FileRoutesByFullPath {
   '/instructions': typeof InstructionsRoute
   '/messages': typeof MessagesRoute
   '/office': typeof OfficeRouteWithChildren
+  '/onboarding': typeof OnboardingRoute
   '/plans': typeof PlansRoute
+  '/pre-auth': typeof PreAuthRoute
   '/pricing': typeof PricingRoute
   '/subscription': typeof SubscriptionRoute
   '/tasks': typeof TasksRoute
@@ -390,7 +404,9 @@ export interface FileRoutesByTo {
   '/how-it-works': typeof HowItWorksRoute
   '/instructions': typeof InstructionsRoute
   '/messages': typeof MessagesRoute
+  '/onboarding': typeof OnboardingRoute
   '/plans': typeof PlansRoute
+  '/pre-auth': typeof PreAuthRoute
   '/pricing': typeof PricingRoute
   '/subscription': typeof SubscriptionRoute
   '/tasks': typeof TasksRoute
@@ -444,7 +460,9 @@ export interface FileRoutesById {
   '/instructions': typeof InstructionsRoute
   '/messages': typeof MessagesRoute
   '/office': typeof OfficeRouteWithChildren
+  '/onboarding': typeof OnboardingRoute
   '/plans': typeof PlansRoute
+  '/pre-auth': typeof PreAuthRoute
   '/pricing': typeof PricingRoute
   '/subscription': typeof SubscriptionRoute
   '/tasks': typeof TasksRoute
@@ -500,7 +518,9 @@ export interface FileRouteTypes {
     | '/instructions'
     | '/messages'
     | '/office'
+    | '/onboarding'
     | '/plans'
+    | '/pre-auth'
     | '/pricing'
     | '/subscription'
     | '/tasks'
@@ -553,7 +573,9 @@ export interface FileRouteTypes {
     | '/how-it-works'
     | '/instructions'
     | '/messages'
+    | '/onboarding'
     | '/plans'
+    | '/pre-auth'
     | '/pricing'
     | '/subscription'
     | '/tasks'
@@ -606,7 +628,9 @@ export interface FileRouteTypes {
     | '/instructions'
     | '/messages'
     | '/office'
+    | '/onboarding'
     | '/plans'
+    | '/pre-auth'
     | '/pricing'
     | '/subscription'
     | '/tasks'
@@ -661,7 +685,9 @@ export interface RootRouteChildren {
   InstructionsRoute: typeof InstructionsRoute
   MessagesRoute: typeof MessagesRoute
   OfficeRoute: typeof OfficeRouteWithChildren
+  OnboardingRoute: typeof OnboardingRoute
   PlansRoute: typeof PlansRoute
+  PreAuthRoute: typeof PreAuthRoute
   PricingRoute: typeof PricingRoute
   SubscriptionRoute: typeof SubscriptionRoute
   TasksRoute: typeof TasksRoute
@@ -788,11 +814,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OfficeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/onboarding': {
+      id: '/onboarding'
+      path: '/onboarding'
+      fullPath: '/onboarding'
+      preLoaderRoute: typeof OnboardingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/plans': {
       id: '/plans'
       path: '/plans'
       fullPath: '/plans'
       preLoaderRoute: typeof PlansRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pre-auth': {
+      id: '/pre-auth'
+      path: '/pre-auth'
+      fullPath: '/pre-auth'
+      preLoaderRoute: typeof PreAuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pricing': {
@@ -1110,7 +1150,9 @@ const rootRouteChildren: RootRouteChildren = {
   InstructionsRoute: InstructionsRoute,
   MessagesRoute: MessagesRoute,
   OfficeRoute: OfficeRouteWithChildren,
+  OnboardingRoute: OnboardingRoute,
   PlansRoute: PlansRoute,
+  PreAuthRoute: PreAuthRoute,
   PricingRoute: PricingRoute,
   SubscriptionRoute: SubscriptionRoute,
   TasksRoute: TasksRoute,

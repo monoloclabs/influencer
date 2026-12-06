@@ -1,10 +1,10 @@
 # Alfred roadmap
 
 ## Partnership and creator icon pass
-- [ ] Pin partnership header and submit button, scroll fields only
-- [ ] Relax prototype URL validation and add repeatable platform handle rows
-- [ ] Replace artwork on specified creator icon surfaces, preserving brand screens and navigation chrome
-- [ ] Check passive build/error signals only
+- [x] Pin partnership header and submit button, scroll fields only
+- [x] Relax prototype URL validation and add repeatable platform handle rows
+- [x] Replace artwork on specified creator icon surfaces, preserving brand screens and navigation chrome
+- [x] Check passive build/error signals only
 
 ## Navigation (clarified)
 - [x] Main bottom nav: Home · Timeline · Plans · Messages · Assistant
@@ -50,3 +50,12 @@
 - [x] Make the public marketing homepage the default route and move the creator dashboard to `/dashboard`
 - [x] Build distinct creator and brand welcome states with direct dashboard entry
 - [x] Reuse one static integrations experience for Tola and Gymshark
+
+## Pre-auth, onboarding and platform access
+- [ ] Add a Bench-inspired pre-auth overview before role selection; use compact icon-left feature rows and a pinned Continue button
+- [ ] Add role-aware two-step profile and identity prototype, bypassable SMS/email notice, and five-card swipeable welcome carousel
+- [ ] Route marketing calls to action through pre-auth and preserve creator/brand selection
+- [ ] Separate supported device types from desktop/web availability and mobile store badges
+- [ ] Match Creator and Brand logout confirmation; refine the contact email icon
+- [ ] Set mobile form controls to 16px to prevent browser zoom
+- [ ] Check passive build/error signals only; no browser automation

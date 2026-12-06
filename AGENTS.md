@@ -18,3 +18,7 @@ Render creator and brand integrations from one shared screen with account contex
 Use the creator-only CreatorIcon artwork module on designated creator navigation and money surfaces, never in brand shells; this keeps artwork consistent without changing brand styling.
 
 Use SocialHandlesField for prototype partnership social inputs and keep partnership header/footer outside the scrolling field area; this preserves repeatable input behavior and visible submission controls.
+
+Keep public onboarding in separate pre-auth and role-aware signup routes with frontend-only state; this preserves the two-step prototype flow without introducing persistence or authentication.
+
+Use the shared LogoutConfirmDialog for both Creator and Brand drawers; this keeps sign-out confirmation behavior identical across roles.
