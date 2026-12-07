@@ -18,7 +18,7 @@ function Page() {
         <p className="mt-6 max-w-2xl text-lg leading-relaxed opacity-75">Your team posts briefs on mobile. Marketing leads get the full picture on desktop.</p>
         <div className="mt-8 flex gap-3">
           <Link to="/pricing" className="inline-flex h-12 items-center rounded-full bg-home-blue px-6 font-bold text-primary-foreground">Brand plans</Link>
-          <Link to="/welcome" className="inline-flex h-12 items-center rounded-full bg-home-sky px-6 font-bold">Post a brief</Link>
+          <Link to="/pre-auth" search={{ role: "brand" }} className="inline-flex h-12 items-center rounded-full bg-home-sky px-6 font-bold">Post a brief</Link>
         </div>
         <div className="mt-12 rounded-[2rem] bg-home-sand p-6 sm:p-10"><DeviceSlot kind="laptop" label="Laptop: Brand dashboard" /></div>
       </section>
@@ -52,7 +52,7 @@ function Page() {
       <Section className="bg-background" title="Brand questions">
         <Faq items={[["How fast can we launch?", "Most briefs go live the same day."], ["Are payments safe?", "Funds sit in escrow until you approve."], ["Agencies?", "Scale supports multiple brands and seats."]]} />
       </Section>
-      <ClosingCta title="Post your first brief free." className="bg-home-blue text-primary-foreground" button="bg-home-yellow text-home-ink" />
+      <ClosingCta title="Post your first brief free." className="bg-home-blue text-primary-foreground" button="bg-home-yellow text-home-ink" role="brand" />
     </MarketingShell>
   );
 }

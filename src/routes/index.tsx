@@ -1,13 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowRight, Check, Handshake, Mail, Menu, MessageCircle, Phone, X } from "lucide-react";
+import { AppWindow, ArrowRight, Check, Handshake, Laptop, Mail, Menu, MessageCircle, Monitor, MousePointer2, Phone, Smartphone, X } from "lucide-react";
 import { toast } from "sonner";
 import { AButton, Link } from "@/components/alfred/ui";
 import { SocialHandlesField } from "@/components/influencer/SocialHandlesField";
 import { InfluencerMark } from "@/components/alfred/InfluencerMark";
 import { BrandMark, PlatformMark } from "@/components/influencer/Marks";
 import { Sheet, SheetClose, SheetContent, SheetTitle } from "@/components/ui/sheet";
-import { marketingPages, FeaturesMenu } from "@/components/marketing/MarketingPage";
+import { marketingPages, FeaturesMenu, PlatformAccessFooter } from "@/components/marketing/MarketingPage";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 export const Route = createFileRoute("/")({
@@ -59,7 +59,7 @@ function Homepage() {
             <p className="mb-5 max-w-xl text-sm font-bold uppercase tracking-[0.12em]">One platform. Both sides of the deal.</p>
             <h1 className="max-w-5xl text-[clamp(3.5rem,9vw,8.5rem)] leading-[0.86] font-extrabold">Real reach.<br />Real work.<br /><span className="text-primary">Paid right.</span></h1>
             <p className="mt-7 max-w-2xl text-lg leading-relaxed font-semibold sm:text-xl">Brands meet creators who move real audiences. Creators turn influence into a business.</p>
-            <Link to="/welcome" className="mt-8 inline-flex h-16 items-center gap-3 rounded-full bg-primary px-7 text-base font-bold text-primary-foreground shadow-card active:scale-[0.98]">Get Started <ArrowRight className="h-5 w-5" strokeWidth={3} /></Link>
+            <Link to="/pre-auth" className="mt-8 inline-flex h-16 items-center gap-3 rounded-full bg-primary px-7 text-base font-bold text-primary-foreground shadow-card active:scale-[0.98]">Get Started <ArrowRight className="h-5 w-5" strokeWidth={3} /></Link>
           </div>
           <div className="relative mt-12 min-h-[24rem] lg:mt-0 lg:min-h-0">
             <div className="absolute top-2 right-0 w-[82%] rotate-3 rounded-[2rem] bg-home-lilac p-5 shadow-card sm:w-[72%] lg:w-full">
@@ -110,7 +110,7 @@ function Homepage() {
               <p className="text-4xl font-semibold">4/4</p><p className="font-bold">Delivered</p>
             </div>
           </div>
-          <div className="mt-14 flex justify-center"><Link to="/welcome" className={`${cta} bg-home-lime text-home-ink`}>Start as a creator</Link></div>
+          <div className="mt-14 flex justify-center"><Link to="/pre-auth" search={{ role: "creator" }} className={`${cta} bg-home-lime text-home-ink`}>Start as a creator</Link></div>
         </section>
 
         {/* 4, Brands (lime, stacked tilted platform cards) */}
@@ -130,7 +130,7 @@ function Homepage() {
               </div>
             ))}
           </div>
-          <div className="mt-8 flex justify-center"><Link to="/welcome" className={`${cta} bg-home-forest text-primary-foreground`}>Post a brief</Link></div>
+          <div className="mt-8 flex justify-center"><Link to="/pre-auth" search={{ role: "brand" }} className={`${cta} bg-home-forest text-primary-foreground`}>Post a brief</Link></div>
         </section>
 
         {/* 5, Different (sage + plum stat cards) */}
@@ -149,7 +149,21 @@ function Homepage() {
               ))}
             </div>
           </div>
-          <div className="mt-14 flex justify-center"><Link to="/welcome" className={`${cta} bg-home-electric text-primary-foreground`}>Get started today</Link></div>
+          <div className="mt-14 flex justify-center"><Link to="/pre-auth" className={`${cta} bg-home-electric text-primary-foreground`}>Get started today</Link></div>
+        </section>
+
+        {/* Cross-platform device types, distinct from store and launch options in the footer. */}
+        <section className="scroll-mt-20 bg-background px-5 py-20 text-home-ink sm:py-24">
+          <div className="mx-auto max-w-[1100px]">
+            <p className="text-center text-sm font-extrabold uppercase text-home-blue">One workflow, every screen</p>
+            <h2 className="mx-auto mt-3 max-w-3xl text-center text-4xl leading-tight font-extrabold">See it on your phone and your desk.</h2>
+            <p className="mx-auto mt-4 max-w-xl text-center text-base leading-relaxed text-muted-foreground">Device types show where you can work; app downloads and web access are listed separately below.</p>
+            <div className="mt-12 grid gap-10 sm:grid-cols-3 sm:gap-6">
+              <DeviceType Icon={Smartphone} title="Mobile phone" copy="Check offers, dates and approvals on the move." />
+              <DeviceType Icon={Laptop} title="Laptop / desktop" copy="Manage briefs, campaigns and team work on a larger screen." />
+              <DeviceType Icon={AppWindow} title="Web browser" copy="Open your workspace in a browser on any supported device." browser />
+            </div>
+          </div>
         </section>
 
         {/* FAQ (mustard) */}
@@ -181,6 +195,7 @@ function Homepage() {
               <div key={h as string}><p className="text-sm font-bold uppercase tracking-[0.14em] text-primary-foreground/80">{h}</p><ul className="mt-5 space-y-4">{(items as string[]).map((i) => <li key={i} className="text-lg text-primary-foreground/60">{i === "Partnerships" ? <button onClick={() => setPartner(true)}>{i}</button> : i === "Contact" ? <button onClick={() => setContact(true)}>{i}</button> : i}</li>)}</ul></div>
             ))}
           </div>
+          <PlatformAccessFooter />
         </div>
       </footer>
 
@@ -199,7 +214,7 @@ function Homepage() {
             ))}
             <button onClick={() => { setMenu(false); setPartner(true); }} className="mt-2 flex items-center justify-between rounded-2xl bg-home-lime px-4 py-3 text-left text-2xl font-extrabold text-home-ink">Partnerships<Handshake className="h-6 w-6" strokeWidth={2.6} /></button>
           </nav>
-          <Link to="/welcome" className="mt-auto inline-flex h-14 shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-base font-bold text-primary-foreground">Get Started <ArrowRight className="h-5 w-5" strokeWidth={3} /></Link>
+          <Link to="/pre-auth" className="mt-auto inline-flex h-14 shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-base font-bold text-primary-foreground">Get Started <ArrowRight className="h-5 w-5" strokeWidth={3} /></Link>
         </SheetContent>
       </Sheet>
 
@@ -256,7 +271,7 @@ function Homepage() {
               { l: "Call", Icon: Phone, bg: "bg-home-coral" },
             ].map(({ l, Icon, bg }) => (
               <button key={l} onClick={() => setContact(false)} className={`flex flex-col items-center gap-3 rounded-3xl ${bg} p-5 text-home-ink active:scale-[0.97]`}>
-                <span className="grid h-14 w-14 place-items-center rounded-full bg-home-ink text-primary-foreground"><Icon className="h-7 w-7" fill="currentColor" strokeWidth={1.5} /></span>
+                <span className="grid h-14 w-14 place-items-center rounded-full bg-home-ink text-primary-foreground">{l === "Email" ? <Mail className="h-7 w-7" strokeWidth={1.8} /> : <Icon className="h-7 w-7" fill="currentColor" strokeWidth={1.5} />}</span>
                 <span className="font-bold">{l}</span>
               </button>
             ))}

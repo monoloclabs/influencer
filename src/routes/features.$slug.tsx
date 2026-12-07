@@ -29,7 +29,7 @@ function Page() {
         <Link to="/features" className="text-sm font-bold uppercase tracking-[0.14em] opacity-60">Features / {f.name}</Link>
         <h1 className="mt-5 text-[clamp(2.6rem,7vw,5.5rem)] leading-[0.92] font-extrabold">{f.headline}</h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed font-medium">{f.copy}</p>
-        <Link to="/welcome" className="mt-8 inline-flex h-14 items-center gap-3 rounded-full bg-primary px-7 font-bold text-primary-foreground">Start free <ArrowRight className="h-5 w-5" strokeWidth={3} /></Link>
+        <Link to="/pre-auth" className="mt-8 inline-flex h-14 items-center gap-3 rounded-full bg-primary px-7 font-bold text-primary-foreground">Start free <ArrowRight className="h-5 w-5" strokeWidth={3} /></Link>
         <div className="mt-14"><FeatureShowcase f={f} /></div>
       </section>
       <Section className="bg-card" eyebrow={f.tag} title="See it work, step by step"><FilterStage items={f.stages} /></Section>

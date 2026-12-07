@@ -6,6 +6,10 @@ import { BrandMark, PlatformMark } from "@/components/influencer/Marks";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/welcome")({
+  validateSearch: (search: Record<string, unknown>): { role?: Role } => {
+    const role = search["role"];
+    return role === "creator" || role === "brand" ? { role } : {};
+  },
   head: () => ({
     meta: [
       { title: "Welcome to INFLUENCER, Creators and brands, one deal flow" },
@@ -22,7 +26,8 @@ export const Route = createFileRoute("/welcome")({
 type Role = "creator" | "brand";
 
 function Welcome() {
-  const [role, setRole] = useState<Role>("creator");
+  const { role: requestedRole } = Route.useSearch();
+  const [role, setRole] = useState<Role>(requestedRole ?? "creator");
   const navigate = useNavigate();
 
   return (
@@ -56,7 +61,7 @@ function Welcome() {
         </div>
 
         <button
-          onClick={() => navigate({ to: role === "creator" ? "/dashboard" : "/brand" })}
+          onClick={() => navigate({ to: "/onboarding", search: { role } })}
           className="mt-4 flex h-14 w-full items-center justify-center gap-2 rounded-full bg-primary text-base font-bold text-primary-foreground active:scale-[0.98]"
         >
           {role === "creator" ? "Enter creator studio" : "Enter brand workspace"}

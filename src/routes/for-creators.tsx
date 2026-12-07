@@ -11,7 +11,7 @@ export const Route = createFileRoute("/for-creators")({
 function Page() {
   return (
     <MarketingShell tone={{ bg: "bg-home-lilac", text: "text-home-ink", accent: "", muted: "" }}>
-      <Hero eyebrow="For influencers" title={<>Turn your audience<br />into a business.</>} copy="Offers, contracts, content dates and payouts in one place. Start free and get paid before you ever pay for a plan." cta="Start free">
+      <Hero eyebrow="For influencers" title={<>Turn your audience<br />into a business.</>} copy="Offers, contracts, content dates and payouts in one place. Start free and get paid before you ever pay for a plan." cta="Start free" role="creator">
         <div className="flex items-end justify-center gap-4">
           <DeviceSlot kind="phone-tilted" label="Phone: Offer inbox" className="max-w-[200px]" />
           <DeviceSlot kind="phone" label="Phone: Dashboard" className="max-w-[220px]" />
@@ -57,7 +57,7 @@ function Page() {
       <Section className="bg-background" title="Creator questions">
         <Faq items={[["Is it really free?", "Yes. Receive offers, deliver and get paid on the free plan."], ["When do I get paid?", "As soon as each milestone is approved."], ["Do I need a manager?", "No. Elite adds team seats if you have one."]]} />
       </Section>
-      <ClosingCta title="Get paid for the audience you built." className="bg-creator-violet text-primary-foreground" button="bg-background text-home-ink" />
+      <ClosingCta title="Get paid for the audience you built." className="bg-creator-violet text-primary-foreground" button="bg-background text-home-ink" role="creator" />
     </MarketingShell>
   );
 }

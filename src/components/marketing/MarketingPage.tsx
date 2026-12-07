@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { ArrowRight, Menu, Plus, X } from "lucide-react";
+import { Apple, ArrowRight, Globe, Laptop, LockKeyhole, Menu, Monitor, MousePointer2, Play, Plus, Smartphone, X } from "lucide-react";
 import { features } from "./features";
 import { Link } from "@tanstack/react-router";
 import { InfluencerMark } from "@/components/alfred/InfluencerMark";
@@ -25,7 +25,7 @@ export function MarketingShell({ tone, children }: { tone: Tone; children: React
         <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-5 sm:px-8 lg:px-12">
           <Link to="/" className="flex items-center gap-2 text-base font-extrabold text-primary">INFLUENCER <InfluencerMark className="h-5 w-5 text-primary" /></Link>
           <div className="flex items-center gap-2">
-            <Link to="/welcome" className="inline-flex h-9 items-center rounded-full bg-home-ink px-4 text-sm font-bold text-primary-foreground">Get started</Link>
+            <Link to="/pre-auth" className="inline-flex h-9 items-center rounded-full bg-home-ink px-4 text-sm font-bold text-primary-foreground">Get started</Link>
             <button aria-label="Menu" onClick={() => setMenu(true)} className="grid h-9 w-9 place-items-center rounded-full bg-home-ink text-primary-foreground"><Menu className="h-5 w-5" strokeWidth={2.6} /></button>
           </div>
         </div>
@@ -33,12 +33,12 @@ export function MarketingShell({ tone, children }: { tone: Tone; children: React
       <main>{children}</main>
       <section className="px-5 py-16 sm:px-8">
         <div className="mx-auto grid max-w-[1100px] gap-4 md:grid-cols-2">
-          <Link to="/welcome" className="flex min-h-[220px] flex-col justify-between rounded-[2rem] bg-home-lilac p-7 text-home-ink">
+          <Link to="/pre-auth" search={{ role: "creator" }} className="flex min-h-[220px] flex-col justify-between rounded-[2rem] bg-home-lilac p-7 text-home-ink">
             <span className="text-sm font-bold uppercase tracking-[0.14em]">Creators</span>
             <span className="mt-8 text-2xl font-extrabold leading-tight">Run your business, deliver campaigns and get paid before you ever pay.</span>
             <span className="mt-6 inline-flex items-center gap-2 font-bold">Start as a creator <ArrowRight className="h-4 w-4" strokeWidth={3} /></span>
           </Link>
-          <Link to="/welcome" className="flex min-h-[220px] flex-col justify-between rounded-[2rem] bg-home-yellow p-7 text-home-ink">
+          <Link to="/pre-auth" search={{ role: "brand" }} className="flex min-h-[220px] flex-col justify-between rounded-[2rem] bg-home-yellow p-7 text-home-ink">
             <span className="text-sm font-bold uppercase tracking-[0.14em]">Brands</span>
             <span className="mt-8 text-2xl font-extrabold leading-tight">Post briefs, lock escrow and review deliverables with zero chasing.</span>
             <span className="mt-6 inline-flex items-center gap-2 font-bold">Start as a brand <ArrowRight className="h-4 w-4" strokeWidth={3} /></span>
@@ -52,6 +52,7 @@ export function MarketingShell({ tone, children }: { tone: Tone; children: React
           <ul className="mt-10 grid max-w-lg grid-cols-2 gap-4">
             {marketingPages.map((p) => <li key={p.to}><Link to={p.to} className="text-lg text-primary-foreground/60">{p.label}</Link></li>)}
           </ul>
+          <PlatformAccessFooter />
         </div>
       </footer>
       <MarketingMenu open={menu} onOpenChange={setMenu} />
@@ -77,7 +78,7 @@ export function MarketingMenu({ open, onOpenChange, onPartner }: { open: boolean
           ))}
           {onPartner && <button onClick={() => { onOpenChange(false); onPartner(); }} className="mt-2 rounded-2xl bg-home-lime px-4 py-3 text-left text-2xl font-extrabold text-home-ink">Partnerships</button>}
         </nav>
-        <Link to="/welcome" className="mt-auto inline-flex h-14 shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-base font-bold text-primary-foreground">Get Started <ArrowRight className="h-5 w-5" strokeWidth={3} /></Link>
+        <Link to="/pre-auth" className="mt-auto inline-flex h-14 shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-base font-bold text-primary-foreground">Get Started <ArrowRight className="h-5 w-5" strokeWidth={3} /></Link>
       </SheetContent>
     </Sheet>
   );
@@ -105,13 +106,13 @@ export function FeaturesMenu({ onNavigate }: { onNavigate: () => void }) {
   );
 }
 
-export function Hero({ eyebrow, title, copy, cta = "Get started", children }: { eyebrow: string; title: ReactNode; copy: string; cta?: string; children?: ReactNode }) {
+export function Hero({ eyebrow, title, copy, cta = "Get started", children, role }: { eyebrow: string; title: ReactNode; copy: string; cta?: string; children?: ReactNode; role?: "creator" | "brand" }) {
   return (
     <section className="mx-auto max-w-[1440px] px-5 pt-10 pb-16 sm:px-8 lg:px-12 lg:pt-16">
       <p className="text-sm font-bold uppercase tracking-[0.14em]">{eyebrow}</p>
       <h1 className="mt-5 max-w-5xl text-[clamp(3rem,8vw,7rem)] leading-[0.9] font-extrabold">{title}</h1>
       <p className="mt-7 max-w-2xl text-lg leading-relaxed font-medium sm:text-xl">{copy}</p>
-      <Link to="/welcome" className="mt-8 inline-flex h-14 items-center gap-3 rounded-full bg-primary px-7 font-bold text-primary-foreground shadow-card">{cta} <ArrowRight className="h-5 w-5" strokeWidth={3} /></Link>
+      <Link to="/pre-auth" search={role ? { role } : {}} className="mt-8 inline-flex h-14 items-center gap-3 rounded-full bg-primary px-7 font-bold text-primary-foreground shadow-card">{cta} <ArrowRight className="h-5 w-5" strokeWidth={3} /></Link>
       {children && <div className="mt-14">{children}</div>}
     </section>
   );
@@ -166,11 +167,11 @@ export function Faq({ items, border = "border-home-ink/20" }: { items: [string, 
   );
 }
 
-export function ClosingCta({ title, className, button }: { title: string; className: string; button: string }) {
+export function ClosingCta({ title, className, button, role }: { title: string; className: string; button: string; role?: "creator" | "brand" }) {
   return (
     <section className={`px-5 py-24 text-center ${className}`}>
       <h2 className="mx-auto max-w-3xl text-[clamp(2.5rem,7vw,5rem)] leading-[0.92] font-extrabold">{title}</h2>
-      <Link to="/welcome" className={`mt-10 inline-flex h-16 w-full max-w-md items-center justify-center gap-3 rounded-full text-lg font-bold ${button}`}>Get started <ArrowRight className="h-5 w-5" strokeWidth={3} /></Link>
+      <Link to="/pre-auth" search={role ? { role } : {}} className={`mt-10 inline-flex h-16 w-full max-w-md items-center justify-center gap-3 rounded-full text-lg font-bold ${button}`}>Get started <ArrowRight className="h-5 w-5" strokeWidth={3} /></Link>
     </section>
   );
 }
@@ -185,3 +186,48 @@ export const meta = (title: string, description: string) => ({
     { name: "twitter:card", content: "summary" },
   ],
 });
+
+export function PlatformAccessFooter() {
+  return (
+    <section className="mt-10 max-w-2xl" aria-label="Platform availability and downloads">
+      <h2 className="text-xl font-extrabold">INFLUENCER, wherever you work.</h2>
+      <div className="mt-4 rounded-3xl border border-primary-foreground/20 bg-primary-foreground/5 p-4 sm:p-5">
+        <p className="text-[0.68rem] font-extrabold uppercase text-primary-foreground/60">Desktop &amp; web</p>
+        <div className="mt-3 grid grid-cols-3 gap-2">
+          <div className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-primary-foreground/15 px-2 text-sm font-bold"><WindowsMark />Windows</div>
+          <div className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-primary-foreground/15 px-2 text-sm font-bold"><Apple className="h-4 w-4" strokeWidth={1.8} />Mac</div>
+          <div className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-primary-foreground/15 px-2 text-sm font-bold"><BrowserLockMark />Web</div>
+        </div>
+        <div className="my-4 border-t border-primary-foreground/15" />
+        <p className="text-[0.68rem] font-extrabold uppercase text-primary-foreground/60">Mobile apps · coming soon</p>
+        <div className="mt-3 grid grid-cols-2 gap-3">
+          <div className="flex min-h-14 items-center gap-2.5 rounded-xl border border-primary-foreground/25 bg-home-ink px-3 py-2">
+            <Apple className="h-7 w-7 shrink-0" strokeWidth={1.8} />
+            <span className="min-w-0"><span className="block text-[0.58rem] leading-tight text-primary-foreground/70">DOWNLOAD ON THE</span><span className="block truncate text-sm font-extrabold">App Store</span></span>
+          </div>
+          <div className="flex min-h-14 items-center gap-2.5 rounded-xl border border-primary-foreground/25 bg-home-ink px-3 py-2">
+            <Play className="h-7 w-7 shrink-0" strokeWidth={1.8} />
+            <span className="min-w-0"><span className="block text-[0.58rem] leading-tight text-primary-foreground/70">GET IT ON</span><span className="block truncate text-sm font-extrabold">Google Play</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function WindowsMark() {
+  return (
+    <span aria-hidden="true" className="grid h-4 w-4 grid-cols-2 gap-0.5">
+      <span className="bg-current" /><span className="bg-current" /><span className="bg-current" /><span className="bg-current" />
+    </span>
+  );
+}
+
+function BrowserLockMark() {
+  return (
+    <span aria-hidden="true" className="relative inline-flex h-5 w-5 items-center justify-center">
+      <Globe className="h-4 w-4" strokeWidth={1.8} />
+      <LockKeyhole className="absolute -right-1 -bottom-0.5 h-2.5 w-2.5 bg-home-charcoal" strokeWidth={2} />
+    </span>
+  );
+}
