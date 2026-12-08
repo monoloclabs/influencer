@@ -1,4 +1,5 @@
 import { useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
 import { Link } from "@/components/alfred/ui";
 import { X, ChevronRight } from "lucide-react";
 import {
@@ -30,6 +31,7 @@ import {
 import { Sheet, SheetContent } from "@/components/ui/sheet";
 import { InfluencerMark } from "./InfluencerMark";
 import { cn } from "@/lib/utils";
+import { LogoutConfirmDialog } from "@/components/shared/LogoutConfirmDialog";
 
 type IconType = React.ComponentType<{ className?: string; strokeWidth?: number; tone?: string | undefined; style?: React.CSSProperties | undefined }>;
 type Item = { label: string; icon: IconType; to: string; meta?: string; blue?: boolean; card?: string; tone?: string };
@@ -158,12 +160,15 @@ export function AlfredDrawer({
 }) {
   const close = () => onOpenChange(false);
   const navigate = useNavigate();
+  const [logoutOpen, setLogoutOpen] = useState(false);
   const logout = () => {
+    setLogoutOpen(false);
     close();
     navigate({ to: "/welcome" });
   };
 
   return (
+    <>
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         side="left"
@@ -293,7 +298,7 @@ export function AlfredDrawer({
             </div>
           </Group>
           <button
-            onClick={logout}
+            onClick={() => setLogoutOpen(true)}
             className="mx-auto mt-10 flex items-center justify-center gap-2.5 px-6 py-3 active:opacity-70"
           >
             <DoorOpen className="h-5 w-5 shrink-0" tone="var(--destructive)" />
@@ -302,5 +307,7 @@ export function AlfredDrawer({
         </div>
       </SheetContent>
     </Sheet>
+    <LogoutConfirmDialog open={logoutOpen} onOpenChange={setLogoutOpen} onConfirm={logout} />
+    </>
   );
 }

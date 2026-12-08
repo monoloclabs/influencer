@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { AppWindow, ArrowRight, Check, Handshake, Laptop, Mail, Menu, MessageCircle, Monitor, MousePointer2, Phone, Smartphone, X } from "lucide-react";
+import { AppWindow, ArrowRight, Check, Handshake, Laptop, Mail, Menu, MessageCircle, Monitor, MousePointer2, Phone, Smartphone, X, type LucideIcon } from "lucide-react";
 import { toast } from "sonner";
 import { AButton, Link } from "@/components/alfred/ui";
 import { SocialHandlesField } from "@/components/influencer/SocialHandlesField";
@@ -27,6 +27,20 @@ export const Route = createFileRoute("/")({
 const cta = "inline-flex h-16 w-full max-w-md items-center justify-center gap-3 rounded-full text-lg font-bold active:scale-[0.98]";
 const sectionHead = "mx-auto max-w-3xl text-center text-[clamp(2.75rem,8vw,5.5rem)] leading-[0.92] font-extrabold tracking-tight";
 const sectionCopy = "mx-auto mt-6 max-w-2xl text-center text-lg leading-relaxed sm:text-xl";
+
+function DeviceType({ Icon, title, copy, desktop = false, browser = false }: { Icon: LucideIcon; title: string; copy: string; desktop?: boolean; browser?: boolean }) {
+  return (
+    <article className="text-center">
+      <div className="relative mx-auto flex h-16 w-20 items-center justify-center text-home-blue">
+        <Icon className="h-12 w-12" strokeWidth={1.6} />
+        {desktop && <Monitor className="absolute right-0 bottom-1 h-6 w-6 bg-background" strokeWidth={1.7} />}
+        {browser && <MousePointer2 className="absolute right-1 bottom-0 h-6 w-6 fill-background" strokeWidth={1.8} />}
+      </div>
+      <h3 className="mt-4 text-lg font-extrabold">{title}</h3>
+      <p className="mx-auto mt-1 max-w-xs text-sm leading-relaxed text-muted-foreground">{copy}</p>
+    </article>
+  );
+}
 
 
 function Homepage() {
@@ -160,7 +174,7 @@ function Homepage() {
             <p className="mx-auto mt-4 max-w-xl text-center text-base leading-relaxed text-muted-foreground">Device types show where you can work; app downloads and web access are listed separately below.</p>
             <div className="mt-12 grid gap-10 sm:grid-cols-3 sm:gap-6">
               <DeviceType Icon={Smartphone} title="Mobile phone" copy="Check offers, dates and approvals on the move." />
-              <DeviceType Icon={Laptop} title="Laptop / desktop" copy="Manage briefs, campaigns and team work on a larger screen." />
+              <DeviceType Icon={Laptop} title="Laptop / desktop" copy="Manage briefs, campaigns and team work on a larger screen." desktop />
               <DeviceType Icon={AppWindow} title="Web browser" copy="Open your workspace in a browser on any supported device." browser />
             </div>
           </div>

@@ -227,7 +227,7 @@ function PlanModal({ plan, onClose }: { plan: Plan | null; onClose: () => void }
               <p className="mt-9 rounded-2xl bg-home-sand p-4 text-sm leading-relaxed">Top up AI credits anytime for a fraction of your subscription cost.</p>
             </div>
             <div className="shrink-0 border-t border-home-ink/10 p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
-              <Link to="/welcome" className="flex h-14 items-center justify-center gap-2 rounded-full bg-primary font-bold text-primary-foreground">{plan.cta} <ArrowRight className="h-5 w-5" strokeWidth={3} /></Link>
+              <Link to="/pre-auth" className="flex h-14 items-center justify-center gap-2 rounded-full bg-primary font-bold text-primary-foreground">{plan.cta} <ArrowRight className="h-5 w-5" strokeWidth={3} /></Link>
             </div>
           </>
         )}

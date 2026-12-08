@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { Apple, ArrowRight, Globe, Laptop, LockKeyhole, Menu, Monitor, MousePointer2, Play, Plus, Smartphone, X } from "lucide-react";
+import { Apple, ArrowRight, Globe, LockKeyhole, Menu, Monitor, MousePointer2, Play, Plus, Smartphone, X } from "lucide-react";
 import { features } from "./features";
 import { Link } from "@tanstack/react-router";
 import { InfluencerMark } from "@/components/alfred/InfluencerMark";

@@ -1,4 +1,5 @@
 import { useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
 import { Link, IconBadge } from "@/components/alfred/ui";
 import {
   X,
@@ -18,6 +19,7 @@ import {
 import { Sheet, SheetContent } from "@/components/ui/sheet";
 import { InfluencerMark } from "@/components/alfred/InfluencerMark";
 import { cn } from "@/lib/utils";
+import { LogoutConfirmDialog } from "@/components/shared/LogoutConfirmDialog";
 
 type IconType = React.ComponentType<{ className?: string; strokeWidth?: number }>;
 type Item = { label: string; icon: IconType; to: string; meta?: string };
@@ -79,12 +81,15 @@ function OrangeRow({ item, onNavigate }: { item: Item; onNavigate: () => void })
 export function BrandDrawer({ open, onOpenChange }: { open: boolean; onOpenChange: (v: boolean) => void }) {
   const close = () => onOpenChange(false);
   const navigate = useNavigate();
+  const [logoutOpen, setLogoutOpen] = useState(false);
   const logout = () => {
+    setLogoutOpen(false);
     close();
     navigate({ to: "/welcome" });
   };
 
   return (
+    <>
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         side="left"
@@ -143,12 +148,14 @@ export function BrandDrawer({ open, onOpenChange }: { open: boolean; onOpenChang
               })}
             </div>
           </Group>
-          <button onClick={logout} className="mx-auto mt-10 flex items-center justify-center gap-2.5 px-6 py-3 active:opacity-70">
+          <button onClick={() => setLogoutOpen(true)} className="mx-auto mt-10 flex items-center justify-center gap-2.5 px-6 py-3 active:opacity-70">
             <DoorOpen className="h-5 w-5 shrink-0 text-destructive" strokeWidth={1.9} />
             <span className="text-[0.9375rem] font-semibold text-destructive">Logout</span>
           </button>
         </div>
       </SheetContent>
     </Sheet>
+    <LogoutConfirmDialog open={logoutOpen} onOpenChange={setLogoutOpen} onConfirm={logout} />
+    </>
   );
 }
