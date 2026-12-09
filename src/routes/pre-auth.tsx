@@ -29,32 +29,32 @@ const featureRows: { icon: ReactNode; title: string; copy: string }[] = [
   {
     icon: <RoundBot className="h-7 w-7 text-home-electric" strokeWidth={1.8} />,
     title: "Start free + 50 AI credits",
-    copy: "Price deals and draft replies each month.",
+    copy: "Price deals, summarize briefs and draft replies with monthly credits.",
   },
   {
     icon: <LockKeyhole className="h-7 w-7 text-home-forest" strokeWidth={1.8} />,
     title: "Escrow-protected deals",
-    copy: "Funds are secured before work begins.",
+    copy: "Funds are secured before work begins, protecting creator payouts.",
   },
   {
     icon: <Handshake className="h-7 w-7 text-home-blue" strokeWidth={1.8} />,
     title: "Direct briefs & offers",
-    copy: "Agree scope, deliverables and usage rights.",
+    copy: "Agree scope, deliverables and usage rights in one place.",
   },
   {
     icon: <BadgeCheck className="h-7 w-7 text-home-coral" strokeWidth={1.8} />,
     title: "Milestone approvals",
-    copy: "Review drafts with a verified decision trail.",
+    copy: "Inspect drafts, approve milestones and keep a verified record.",
   },
   {
     icon: <ListFilter className="h-7 w-7 text-home-plum" strokeWidth={1.8} />,
     title: "Standing rules & automation",
-    copy: "Filter budgets and flag off-niche briefs.",
+    copy: "Filter low budgets and flag off-niche briefs automatically.",
   },
   {
     icon: <Wallet className="h-7 w-7 text-home-forest" strokeWidth={1.8} />,
     title: "Wallet & My Office · coming soon",
-    copy: "Naira payouts and team payroll tools.",
+    copy: "Multi-currency payouts, spend insights and team payroll soon.",
   },
 ];
 
