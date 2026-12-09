@@ -1,8 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { AppWindow, ArrowRight, Check, Handshake, Laptop, Mail, Menu, MessageCircle, Monitor, MousePointer2, Phone, Smartphone, X, type LucideIcon } from "lucide-react";
 import { toast } from "sonner";
-import { AButton, Link } from "@/components/alfred/ui";
+import { AButton } from "@/components/alfred/ui";
 import { SocialHandlesField } from "@/components/influencer/SocialHandlesField";
 import { InfluencerMark } from "@/components/alfred/InfluencerMark";
 import { BrandMark, PlatformMark } from "@/components/influencer/Marks";

@@ -52,10 +52,10 @@
 - [x] Reuse one static integrations experience for Tola and Gymshark
 
 ## Pre-auth, onboarding and platform access
-- [ ] Add a Bench-inspired pre-auth overview before role selection; use compact icon-left feature rows and a pinned Continue button
-- [ ] Add role-aware two-step profile and identity prototype, bypassable SMS/email notice, and five-card swipeable welcome carousel
-- [ ] Route marketing calls to action through pre-auth and preserve creator/brand selection
-- [ ] Separate supported device types from desktop/web availability and mobile store badges
-- [ ] Match Creator and Brand logout confirmation; refine the contact email icon
-- [ ] Set mobile form controls to 16px to prevent browser zoom
-- [ ] Check passive build/error signals only; no browser automation
+- [x] Add a Bench-inspired pre-auth overview before role selection; use compact icon-left feature rows and a pinned Continue button
+- [x] Add role-aware two-step profile and identity prototype, bypassable SMS/email notice, and five-card swipeable welcome carousel
+- [x] Route marketing calls to action through pre-auth and preserve creator/brand selection
+- [x] Separate supported device types from desktop/web availability and mobile store badges
+- [x] Match Creator and Brand logout confirmation; refine the contact email icon
+- [x] Set mobile form controls to 16px to prevent browser zoom
+- [x] Check passive build/error signals only; no browser automation

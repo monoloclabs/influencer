@@ -18,12 +18,10 @@ import {
   Handshake,
   Landmark,
   LockKeyhole,
-  Mail,
   MessageSquare,
   ScanFace,
   ShieldCheck,
   Smartphone,
-  Sparkles,
   Upload,
   Wallet,
   X,
@@ -62,7 +60,7 @@ export const Route = createFileRoute("/onboarding")({
   component: Onboarding,
 });
 
-const platforms = ["TikTok", "Instagram", "YouTube", "X", "Facebook"];
+const platforms = ["TikTok", "Instagram", "Facebook", "X", "Snapchat", "YouTube"];
 
 const slides: Slide[] = [
   {
@@ -104,7 +102,7 @@ const slides: Slide[] = [
 
 function Onboarding() {
   const { role: requestedRole } = Route.useSearch();
-  const [role, setRole] = useState<Role>(requestedRole ?? "creator");
+  const role: Role = requestedRole ?? "creator";
   const [step, setStep] = useState<FlowStep>("profile");
   const [otpOpen, setOtpOpen] = useState(false);
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
