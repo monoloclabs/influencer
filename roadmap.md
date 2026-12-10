@@ -59,3 +59,9 @@
 - [x] Match Creator and Brand logout confirmation; refine the contact email icon
 - [x] Set mobile form controls to 16px to prevent browser zoom
 - [x] Check passive build/error signals only; no browser automation
+
+## Platform and Brand icon refinement
+- [ ] Put compact desktop/web marks above iOS/Android marks in the homepage hero and footer; remove badge/container styling
+- [ ] Replace the large device cards with a compact, unboxed supported-device row
+- [ ] Apply the latest colorful sticker icon reference to pre-auth feature rows and remove crossed-out copy
+- [ ] Apply flat reference-style icons across Brand navigation and drawer only; preserve Creator icon treatment
