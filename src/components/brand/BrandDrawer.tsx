@@ -51,9 +51,7 @@ function LifeRow({ item, onNavigate }: { item: Item; onNavigate: () => void }) {
   const Icon = item.icon;
   return (
     <Link to={item.to} onClick={onNavigate} className="flex items-center gap-3.5 px-3 py-3.5 active:bg-surface">
-      <IconBadge tone="blue" shape="squircle" size="sm">
-        <Icon className="h-[1.05rem] w-[1.05rem]" strokeWidth={2.2} />
-      </IconBadge>
+      <Icon aria-hidden className="h-5 w-5 shrink-0 text-foreground" strokeWidth={1.8} />
       <span className="min-w-0 flex-1">
         <span className="block truncate text-[0.9375rem] font-semibold text-tint-blue-foreground">{item.label}</span>
         {item.meta && <span className="block truncate text-xs text-muted-foreground">{item.meta}</span>}
@@ -65,15 +63,12 @@ function LifeRow({ item, onNavigate }: { item: Item; onNavigate: () => void }) {
 function OrangeRow({ item, onNavigate }: { item: Item; onNavigate: () => void }) {
   const Icon = item.icon;
   return (
-    <Link to={item.to} onClick={onNavigate} className="flex items-center gap-3.5 rounded-2xl px-2 py-2.5 active:bg-surface">
-      <IconBadge tone="orange" shape="round" size="sm">
-        <Icon className="h-[1.05rem] w-[1.05rem]" strokeWidth={2.1} />
-      </IconBadge>
+    <Link to={item.to} onClick={onNavigate} className="flex items-center gap-3.5 rounded-2xl px-3 py-3 active:bg-surface">
       <span className="min-w-0 flex-1">
         <span className="block truncate text-[0.9375rem] font-semibold">{item.label}</span>
         {item.meta && <span className="block truncate text-xs text-muted-foreground">{item.meta}</span>}
       </span>
-      <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground/60" strokeWidth={2.2} />
+      <Icon aria-hidden className="h-6 w-6 shrink-0 text-foreground" strokeWidth={2.6} />
     </Link>
   );
 }
@@ -141,7 +136,7 @@ export function BrandDrawer({ open, onOpenChange }: { open: boolean; onOpenChang
                 const Icon = i.icon;
                 return (
                   <Link key={i.label} to={i.to} onClick={close} className="flex items-center gap-3.5 px-2 py-3 active:opacity-70">
-                    <Icon className="h-5 w-5 shrink-0 text-foreground" strokeWidth={1.9} />
+                    <Icon aria-hidden className="h-5 w-5 shrink-0 text-foreground" strokeWidth={1.65} />
                     <span className="truncate text-[0.9375rem] font-semibold">{i.label}</span>
                   </Link>
                 );

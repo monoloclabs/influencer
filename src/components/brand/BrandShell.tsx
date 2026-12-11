@@ -1,17 +1,17 @@
 import { useRouterState } from "@tanstack/react-router";
 import { Link, AButton } from "@/components/alfred/ui";
-import { LayoutGrid, FilePlus2, Briefcase, CircleCheckBig, History, X, Bell } from "lucide-react";
+import { House, Send, BriefcaseBusiness, ShieldCheck, History, X, Bell } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { InfluencerMark } from "@/components/alfred/InfluencerMark";
 import { BrandDrawer } from "./BrandDrawer";
 
 const tabs = [
-  { to: "/brand", label: "Dashboard", icon: LayoutGrid },
+  { to: "/brand", label: "Dashboard", icon: House },
   { to: "/brand/timeline", label: "Timeline", icon: History },
-  { to: "/brand/brief", label: "Post a Brief", icon: FilePlus2 },
-  { to: "/brand/campaigns", label: "Campaigns", icon: Briefcase },
-  { to: "/brand/approvals", label: "Approvals", icon: CircleCheckBig, dot: true },
+  { to: "/brand/brief", label: "Post a Brief", icon: Send },
+  { to: "/brand/campaigns", label: "Campaigns", icon: BriefcaseBusiness },
+  { to: "/brand/approvals", label: "Approvals", icon: ShieldCheck, dot: true },
 ] as const;
 
 export function BrandShell({ title, children, focused = false }: { title: string; children: ReactNode; focused?: boolean }) {
@@ -48,7 +48,7 @@ export function BrandShell({ title, children, focused = false }: { title: string
               <li key={t.to}>
                 <Link to={t.to} className="flex flex-col items-center gap-1 py-1.5" aria-current={active ? "page" : undefined}>
                   <span className="relative">
-                    <Icon className={cn("h-6 w-6", active ? "text-primary" : "text-muted-foreground")} strokeWidth={active ? 2.4 : 1.9} />
+                    <Icon aria-hidden className={cn("h-6 w-6", active ? "text-primary" : "text-muted-foreground")} strokeWidth={active ? 2.3 : 1.8} />
                     {"dot" in t && t.dot && <span className="absolute -top-0.5 -right-1 h-2 w-2 rounded-full bg-destructive" />}
                   </span>
                   <span className={cn("text-[0.6875rem] whitespace-nowrap", active ? "font-bold text-foreground" : "font-medium text-muted-foreground")}>

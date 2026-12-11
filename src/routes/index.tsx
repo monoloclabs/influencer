@@ -1,13 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { AppWindow, ArrowRight, Check, Handshake, Laptop, Mail, Menu, MessageCircle, Monitor, MousePointer2, Phone, Smartphone, X, type LucideIcon } from "lucide-react";
+import { AppWindow, ArrowRight, Check, Handshake, Laptop, Mail, Menu, MessageCircle, Phone, Smartphone, X, type LucideIcon } from "lucide-react";
 import { toast } from "sonner";
 import { AButton } from "@/components/alfred/ui";
 import { SocialHandlesField } from "@/components/influencer/SocialHandlesField";
 import { InfluencerMark } from "@/components/alfred/InfluencerMark";
 import { BrandMark, PlatformMark } from "@/components/influencer/Marks";
 import { Sheet, SheetClose, SheetContent, SheetTitle } from "@/components/ui/sheet";
-import { marketingPages, FeaturesMenu, PlatformAccessFooter } from "@/components/marketing/MarketingPage";
+import { marketingPages, FeaturesMenu, PlatformAccessFooter, PlatformAccessList } from "@/components/marketing/MarketingPage";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 export const Route = createFileRoute("/")({
@@ -28,16 +28,14 @@ const cta = "inline-flex h-16 w-full max-w-md items-center justify-center gap-3 
 const sectionHead = "mx-auto max-w-3xl text-center text-[clamp(2.75rem,8vw,5.5rem)] leading-[0.92] font-extrabold tracking-tight";
 const sectionCopy = "mx-auto mt-6 max-w-2xl text-center text-lg leading-relaxed sm:text-xl";
 
-function DeviceType({ Icon, title, copy, desktop = false, browser = false }: { Icon: LucideIcon; title: string; copy: string; desktop?: boolean; browser?: boolean }) {
+function DeviceType({ Icon, title, copy }: { Icon: LucideIcon; title: string; copy: string }) {
   return (
-    <article className="text-center">
-      <div className="relative mx-auto flex h-16 w-20 items-center justify-center text-home-blue">
-        <Icon className="h-12 w-12" strokeWidth={1.6} />
-        {desktop && <Monitor className="absolute right-0 bottom-1 h-6 w-6 bg-background" strokeWidth={1.7} />}
-        {browser && <MousePointer2 className="absolute right-1 bottom-0 h-6 w-6 fill-background" strokeWidth={1.8} />}
-      </div>
-      <h3 className="mt-4 text-lg font-extrabold">{title}</h3>
-      <p className="mx-auto mt-1 max-w-xs text-sm leading-relaxed text-muted-foreground">{copy}</p>
+    <article className="flex min-w-0 items-center gap-3">
+      <span className="grid h-10 w-10 shrink-0 place-items-center text-home-blue"><Icon className="h-6 w-6" strokeWidth={1.8} /></span>
+      <span className="min-w-0">
+        <span className="block text-sm font-extrabold">{title}</span>
+        <span className="mt-0.5 block text-xs leading-snug text-muted-foreground">{copy}</span>
+      </span>
     </article>
   );
 }
@@ -74,6 +72,7 @@ function Homepage() {
             <h1 className="max-w-5xl text-[clamp(3.5rem,9vw,8.5rem)] leading-[0.86] font-extrabold">Real reach.<br />Real work.<br /><span className="text-primary">Paid right.</span></h1>
             <p className="mt-7 max-w-2xl text-lg leading-relaxed font-semibold sm:text-xl">Brands meet creators who move real audiences. Creators turn influence into a business.</p>
             <Link to="/pre-auth" className="mt-8 inline-flex h-16 items-center gap-3 rounded-full bg-primary px-7 text-base font-bold text-primary-foreground shadow-card active:scale-[0.98]">Get Started <ArrowRight className="h-5 w-5" strokeWidth={3} /></Link>
+            <PlatformAccessList className="mt-6 max-w-[22rem]" />
           </div>
           <div className="relative mt-12 min-h-[24rem] lg:mt-0 lg:min-h-0">
             <div className="absolute top-2 right-0 w-[82%] rotate-3 rounded-[2rem] bg-home-lilac p-5 shadow-card sm:w-[72%] lg:w-full">
@@ -167,15 +166,15 @@ function Homepage() {
         </section>
 
         {/* Cross-platform device types, distinct from store and launch options in the footer. */}
-        <section className="scroll-mt-20 bg-background px-5 py-20 text-home-ink sm:py-24">
+        <section className="scroll-mt-20 bg-background px-5 py-12 text-home-ink sm:py-16">
           <div className="mx-auto max-w-[1100px]">
             <p className="text-center text-sm font-extrabold uppercase text-home-blue">One workflow, every screen</p>
-            <h2 className="mx-auto mt-3 max-w-3xl text-center text-4xl leading-tight font-extrabold">See it on your phone and your desk.</h2>
-            <p className="mx-auto mt-4 max-w-xl text-center text-base leading-relaxed text-muted-foreground">Device types show where you can work; app downloads and web access are listed separately below.</p>
-            <div className="mt-12 grid gap-10 sm:grid-cols-3 sm:gap-6">
-              <DeviceType Icon={Smartphone} title="Mobile phone" copy="Check offers, dates and approvals on the move." />
-              <DeviceType Icon={Laptop} title="Laptop / desktop" copy="Manage briefs, campaigns and team work on a larger screen." desktop />
-              <DeviceType Icon={AppWindow} title="Web browser" copy="Open your workspace in a browser on any supported device." browser />
+            <h2 className="mx-auto mt-3 max-w-3xl text-center text-3xl leading-tight font-extrabold">See it on your phone and your desk.</h2>
+            <p className="mx-auto mt-3 max-w-xl text-center text-sm leading-relaxed text-muted-foreground">One workspace, ready for the screen you have in front of you.</p>
+            <div className="mx-auto mt-8 grid max-w-4xl gap-5 sm:grid-cols-3 sm:gap-6">
+              <DeviceType Icon={Smartphone} title="Phone" copy="Check offers and approvals on the move." />
+              <DeviceType Icon={Laptop} title="Laptop / desktop" copy="Run briefs, campaigns and team work." />
+              <DeviceType Icon={AppWindow} title="Browser" copy="Open your workspace on the web." />
             </div>
           </div>
         </section>

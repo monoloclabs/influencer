@@ -1,7 +1,8 @@
 import { useState, type ReactNode } from "react";
-import { Apple, ArrowRight, Globe, LockKeyhole, Menu, Monitor, MousePointer2, Play, Plus, Smartphone, X } from "lucide-react";
+import { ArrowRight, Menu, Plus, X } from "lucide-react";
 import { features } from "./features";
 import { Link } from "@tanstack/react-router";
+import { siApple, siGoogleplay, type SimpleIcon } from "simple-icons";
 import { InfluencerMark } from "@/components/alfred/InfluencerMark";
 import { PlatformMark } from "@/components/influencer/Marks";
 import { Sheet, SheetClose, SheetContent, SheetTitle } from "@/components/ui/sheet";
@@ -187,47 +188,68 @@ export const meta = (title: string, description: string) => ({
   ],
 });
 
+export function PlatformAccessList({ className = "" }: { className?: string }) {
+  return (
+    <div className={`space-y-3 ${className}`} aria-label="Desktop, web, and mobile app availability">
+      <div>
+        <p className="text-[0.625rem] font-extrabold uppercase opacity-65">Desktop &amp; web</p>
+        <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2">
+          <PlatformItem label="Windows"><WindowsMark /></PlatformItem>
+          <PlatformItem label="Mac"><MacMark /></PlatformItem>
+          <PlatformItem label="Web"><BrowserLockMark /></PlatformItem>
+        </div>
+      </div>
+      <div className="border-t border-current/15 pt-3">
+        <p className="text-[0.625rem] font-extrabold uppercase opacity-65">Mobile apps · coming soon</p>
+        <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2">
+          <PlatformItem label="iOS app"><BrandGlyph icon={siApple} /></PlatformItem>
+          <PlatformItem label="Android app"><BrandGlyph icon={siGoogleplay} /></PlatformItem>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function PlatformAccessFooter() {
   return (
     <section className="mt-10 max-w-2xl" aria-label="Platform availability and downloads">
       <h2 className="text-xl font-extrabold">INFLUENCER, wherever you work.</h2>
-      <div className="mt-4 rounded-3xl border border-primary-foreground/20 bg-primary-foreground/5 p-4 sm:p-5">
-        <p className="text-[0.68rem] font-extrabold uppercase text-primary-foreground/60">Desktop &amp; web</p>
-        <div className="mt-3 grid grid-cols-3 gap-2">
-          <div className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-primary-foreground/15 px-2 text-sm font-bold"><WindowsMark />Windows</div>
-          <div className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-primary-foreground/15 px-2 text-sm font-bold"><Apple className="h-4 w-4" strokeWidth={1.8} />Mac</div>
-          <div className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-primary-foreground/15 px-2 text-sm font-bold"><BrowserLockMark />Web</div>
-        </div>
-        <div className="my-4 border-t border-primary-foreground/15" />
-        <p className="text-[0.68rem] font-extrabold uppercase text-primary-foreground/60">Mobile apps · coming soon</p>
-        <div className="mt-3 grid grid-cols-2 gap-3">
-          <div className="flex min-h-14 items-center gap-2.5 rounded-xl border border-primary-foreground/25 bg-home-ink px-3 py-2">
-            <Apple className="h-7 w-7 shrink-0" strokeWidth={1.8} />
-            <span className="min-w-0"><span className="block text-[0.58rem] leading-tight text-primary-foreground/70">DOWNLOAD ON THE</span><span className="block truncate text-sm font-extrabold">App Store</span></span>
-          </div>
-          <div className="flex min-h-14 items-center gap-2.5 rounded-xl border border-primary-foreground/25 bg-home-ink px-3 py-2">
-            <Play className="h-7 w-7 shrink-0" strokeWidth={1.8} />
-            <span className="min-w-0"><span className="block text-[0.58rem] leading-tight text-primary-foreground/70">GET IT ON</span><span className="block truncate text-sm font-extrabold">Google Play</span></span>
-          </div>
-        </div>
-      </div>
+      <PlatformAccessList className="mt-4" />
     </section>
   );
 }
 
+function PlatformItem({ label, children }: { label: string; children: ReactNode }) {
+  return <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-bold">{children}<span>{label}</span></span>;
+}
+
+function BrandGlyph({ icon }: { icon: SimpleIcon }) {
+  return <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[1.05rem] w-[1.05rem] shrink-0 fill-current"><path d={icon.path} /></svg>;
+}
+
 function WindowsMark() {
   return (
-    <span aria-hidden="true" className="grid h-4 w-4 grid-cols-2 gap-0.5">
+    <span aria-hidden="true" className="grid h-4 w-4 shrink-0 grid-cols-2 gap-0.5">
       <span className="bg-current" /><span className="bg-current" /><span className="bg-current" /><span className="bg-current" />
     </span>
   );
 }
 
+function MacMark() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M5 19 12 5l7 14M8.2 12.5h7.6M9.8 15.5h4.4" />
+    </svg>
+  );
+}
+
 function BrowserLockMark() {
   return (
-    <span aria-hidden="true" className="relative inline-flex h-5 w-5 items-center justify-center">
-      <Globe className="h-4 w-4" strokeWidth={1.8} />
-      <LockKeyhole className="absolute -right-1 -bottom-0.5 h-2.5 w-2.5 bg-home-charcoal" strokeWidth={2} />
-    </span>
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="10" cy="10" r="7.25" />
+      <path d="M2.9 10h11.8M10 2.75a11.8 11.8 0 0 1 0 14.5M5 4.7a12 12 0 0 0 0 10.6" />
+      <rect x="13.5" y="13.5" width="8" height="7.25" rx="1.5" />
+      <path d="M15.5 13.5v-1.25a2 2 0 0 1 4 0v1.25" />
+    </svg>
   );
 }
